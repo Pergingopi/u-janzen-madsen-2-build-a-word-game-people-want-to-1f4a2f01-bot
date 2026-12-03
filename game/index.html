@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branchword — grow a word one letter at a time</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🌿 Branchword</h1>
+    <p class="tagline">Grow a word one letter at a time — 7 rounds, 3 lives, 60 seconds each.</p>
+  </header>
+
+  <section id="title-screen" class="screen">
+    <div class="big-word">C A T → ?</div>
+    <p class="how">Start from a 3-letter word. Each round, type a real word that reuses
+      <strong>every letter</strong> of the current word plus <strong>exactly one new letter</strong>.
+      <br>CAT → CART → CRATE → CREATE … how far can your branch grow?</p>
+    <ul class="rules">
+      <li>✅ A valid growth scores <strong>length × 10 + time left + streak × 5</strong></li>
+      <li>❌ A wrong word or a timeout costs a life — you have 3</li>
+      <li>💡 Press <strong>H</strong> for a hint (−15 points)</li>
+      <li>🏆 Grow through all 7 rounds to win</li>
+    </ul>
+    <button id="start" class="primary">▶ Start growing</button>
+    <p class="seed-note">Daily seed: <code>?seed=1</code> · <code>?shot=start|play|end</code> stages a scene</p>
+  </section>
+
+  <section id="play-screen" class="screen hidden">
+    <div class="hud">
+      <div class="stat">Score <b id="score">0</b></div>
+      <div class="stat">Best <b id="best">0</b></div>
+      <div class="stat">Round <b id="round">1</b>/7</div>
+      <div class="stat">Lives <b id="lives">♥♥♥</b></div>
+      <div class="stat">Streak <b id="streak">0</b></div>
+    </div>
+    <div class="timer"><div id="timebar"></div><span id="time">60s</span></div>
+    <div class="current">
+      <div class="label">Your word — grow it by one letter</div>
+      <div id="word" class="word">C A T</div>
+      <div class="target">Next word: <b id="target-len">4</b> letters · <span id="options"></span></div>
+    </div>
+    <div class="guess-row">
+      <input id="input" type="text" autocomplete="off" autocapitalize="characters"
+        placeholder="Type your word…" maxlength="12" aria-label="Your guess">
+      <button id="guess" class="primary">Grow 🌱</button>
+      <button id="hint" class="secondary">💡 Hint (−15)</button>
+    </div>
+    <p id="message" class="message"></p>
+    <ol id="history" class="history"></ol>
+  </section>
+
+  <section id="win-screen" class="screen hidden">
+    <h2>🎉 You grew a forest!</h2>
+    <p>Final word: <b id="win-word"></b></p>
+    <p>Score: <b id="win-score"></b> — 7 rounds, zero branches left ungrown.</p>
+    <button id="again" class="primary">▶ Play again</button>
+  </section>
+
+  <section id="lose-screen" class="screen hidden">
+    <h2>🥀 The branch snapped</h2>
+    <p>Out of lives on round <b id="final-round"></b>. Last word: <b id="final-word"></b> · Score: <b id="final-score"></b></p>
+    <button id="retry" class="primary">▶ Try again</button>
+  </section>
+
+  <footer>Branchword — a word game people want to play. No network, no tracking, just letters.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
